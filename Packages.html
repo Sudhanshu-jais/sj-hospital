@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Packages - Horizon HealthCare</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f8f9fa, #e9efff);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(37, 99, 235, 0.9);
+      color: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-container img {
+      height: 50px;
+      width: 50px;
+      border-radius: 50%;
+    }
+
+    .logo-text a {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    /* Package Section */
+    .package-section {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .package-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 25px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .package-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .package-title {
+      font-size: 22px;
+      font-weight: bold;
+      color: #2563eb;
+      margin-bottom: 10px;
+    }
+
+    .package-price {
+      font-size: 20px;
+      font-weight: bold;
+      color: #000;
+      margin-bottom: 15px;
+    }
+
+    .package-details {
+      text-align: left;
+      font-size: 14px;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    .package-details li {
+      margin-bottom: 6px;
+    }
+
+    .package-card a {
+      display: inline-block;
+      background: #000;
+      color: white;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .package-card a:hover {
+      background: #333;
+    }
+
+    .package-banner {
+  width: 100%;        /* full width of screen */
+  height: auto;       /* keeps aspect ratio */
+  max-height: 400px;  /* optional: limits very tall images */
+  object-fit: cover;  /* crops nicely if image is too tall */
+  display: block;     /* removes small gap below image */
+}
+.banner-container {
+  position: relative;
+  width: 100%;
+  max-height: 400px;
+  overflow: hidden;
+}
+
+.package-banner {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.banner-text {
+  position: absolute;
+  top: 50%;                 /* vertically center */
+  left: 50%;                /* horizontally center */
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.7); /* makes text readable */
+               /* subtle overlay */
+  padding: 10px 20px;
+  border-radius: 8px;
+}
+
+/* Footer */
+footer {
+  background: #1e3a8a;
+  color: white;
+  padding: 50px 20px 20px;
+  margin-top: 60px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.footer-logo img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+.footer-logo h3 {
+  margin: 10px 0 5px;
+  font-size: 1.5rem;
+  color: #fcd34d;
+}
+
+.footer-logo p {
+  font-size: 0.95rem;
+  color: #ddd;
+}
+
+.footer-links h4,
+.footer-contact h4,
+.footer-social h4 {
+  margin-bottom: 15px;
+  color: #fcd34d;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin: 8px 0;
+}
+
+.footer-links ul li a {
+  color: #ddd;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-links ul li a:hover {
+  color: #fff;
+}
+
+.footer-contact p {
+  margin: 8px 0;
+  color: #ddd;
+}
+
+.social-icons {
+  display: flex;
+  gap: 12px;
+}
+
+.social-icons img {
+  width: 28px;
+  height: 28px;
+  
+  transition: 0.3s;
+}
+
+.social-icons img:hover {
+  filter: brightness(0.8) invert(1);
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  margin-top: 30px;
+  padding-top: 15px;
+  font-size: 0.9rem;
+  color: #bbb;
+}
+
+
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo-container">
+      <img src="img/logo.jpg" alt="Logo">
+      <div class="logo-text"><a href="index.html">Horizon HealthCare</a></div>
+    </div>
+    <ul>
+      <li><a href="Appointment.html">Appointment</a></li>
+      <li><a href="Doctors.html">Doctors</a></li>
+      <li><a href="Packages.html">Health Packages</a></li>
+      <li><a href="About.html">About Us</a></li>
+    </ul>
+  </nav>
+
+  <div class="banner-container">
+  <img src="img/package-banner.webp" alt="Health Packages Banner" class="package-banner">
+  <div class="banner-text">GIVE YOUR FAMILY THE JOY OF A HEALTHY LIFE</span></div>
+</div>
+
+
+
+  <!-- Health Packages -->
+  <section class="package-section">
+    <div class="package-card">
+      <div class="package-title">Basic Health Checkup</div>
+      <div class="package-price">₹1,999</div>
+      <ul class="package-details">
+        <li>✔ General Physician Consultation</li>
+        <li>✔ Complete Blood Count (CBC)</li>
+        <li>✔ Blood Sugar & Cholesterol</li>
+        <li>✔ Urine Routine Test</li>
+      </ul>
+      <a href="Appointment.html">Book Now</a>
+    </div>
+
+    <div class="package-card">
+      <div class="package-title">Comprehensive Health Checkup</div>
+      <div class="package-price">₹4,999</div>
+      <ul class="package-details">
+        <li>✔ Specialist Consultation</li>
+        <li>✔ Complete Blood Profile</li>
+        <li>✔ Liver & Kidney Function Tests</li>
+        <li>✔ ECG & Chest X-Ray</li>
+        <li>✔ Thyroid Profile</li>
+      </ul>
+      <a href="Appointment.html">Book Now</a>
+    </div>
+
+    <div class="package-card">
+      <div class="package-title">Premium Executive Package</div>
+      <div class="package-price">₹9,999</div>
+      <ul class="package-details">
+        <li>✔ Multi-Specialist Consultation</li>
+        <li>✔ Advanced Cardiac Checkup</li>
+        <li>✔ Full Body MRI & CT Scan</li>
+        <li>✔ Vitamin & Hormone Profile</li>
+        <li>✔ Diet & Fitness Counseling</li>
+      </ul>
+      <a href="Appointment.html">Book Now</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+<footer>
+  <div class="footer-container">
+    <!-- Logo + Tagline -->
+    
+
+    <!-- Quick Links -->
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Appointment.html">Appointment</a></li>
+        <li><a href="Doctors.html">Doctors</a></li>
+        <li><a href="Packages.html">Health Packages</a></li>
+        <li><a href="About.html">About Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="footer-contact">
+      <h4>Contact Us</h4>
+      <p>📍 123 Health Street, New City</p>
+      <p>📞 +1 (555) 123-4567</p>
+      <p>✉ info@horizonhealth.com</p>
+    </div>
+
+    <div class="footer-map">
+      <h4>Find Us</h4>
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.0191826190563!2d-122.41941568468156!3d37.77492977975996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064dfc17cb1%3A0x8b0c0e4a4a3a9f4f!2sGeneral%20Hospital!5e0!3m2!1sen!2sus!4v1704567890123"
+        width="100%" 
+        height="200" 
+        style="border:0; border-radius:8px;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+    <!-- Social Media -->
+    <div class="footer-social">
+      <h4>Follow Us</h4>
+      <div class="social-icons">
+        <a href="#"><img src="img/facebook.png" alt="Facebook"></a>
+        <a href="#"><img src="img/twitter.png" alt="Twitter"></a>
+        <a href="#"><img src="img/instagram.png" alt="Instagram"></a>
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Horizon HealthCare. All Rights Reserved.</p>
+  </div>
+  
+</footer>
+
+</body>
+</html>

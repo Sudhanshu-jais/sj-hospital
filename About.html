@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Horizon HealthCare</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f4f7fb;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: linear-gradient(90deg, #2563eb, #1e40af);
+      color: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-container img {
+      height: 50px;
+      width: 50px;
+      border-radius: 50%;
+    }
+
+    .logo-text a {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    nav ul li a:hover {
+      color: #fcd34d;
+    }
+
+    /* Banner */
+    .about-banner {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      background: url('img/about-banner.png') center/cover no-repeat;
+    }
+
+    /* About Section */
+    .about-section {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .about-section h2 {
+      color: #2563eb;
+      margin-bottom: 15px;
+      font-size: 2rem;
+    }
+
+    .about-section p {
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    /* Mission & Vision */
+    .mv-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin: 50px auto;
+      max-width: 1100px;
+      padding: 0 20px;
+    }
+
+    .mv-card {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .mv-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .mv-card h3 {
+      color: #1e40af;
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+    }
+
+    /* Why Choose Us */
+    .features {
+      max-width: 1100px;
+      margin: 70px auto;
+      padding: 0 20px;
+    }
+
+    .features h2 {
+      text-align: center;
+      color: #2563eb;
+      margin-bottom: 40px;
+      font-size: 2rem;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .feature {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .feature:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .feature h3 {
+      color: #111;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+
+    .feature p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+/* Footer */
+footer {
+  background: #1e3a8a;
+  color: white;
+  padding: 50px 20px 20px;
+  margin-top: 60px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.footer-logo img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+.footer-logo h3 {
+  margin: 10px 0 5px;
+  font-size: 1.5rem;
+  color: #fcd34d;
+}
+
+.footer-logo p {
+  font-size: 0.95rem;
+  color: #ddd;
+}
+
+.footer-links h4,
+.footer-contact h4,
+.footer-social h4 {
+  margin-bottom: 15px;
+  color: #fcd34d;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin: 8px 0;
+}
+
+.footer-links ul li a {
+  color: #ddd;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-links ul li a:hover {
+  color: #fff;
+}
+
+.footer-contact p {
+  margin: 8px 0;
+  color: #ddd;
+}
+
+.social-icons {
+  display: flex;
+  gap: 12px;
+}
+
+.social-icons img {
+  width: 28px;
+  height: 28px;
+  
+  transition: 0.3s;
+}
+
+.social-icons img:hover {
+  filter: brightness(0.8) invert(1);
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  margin-top: 30px;
+  padding-top: 15px;
+  font-size: 0.9rem;
+  color: #bbb;
+}
+
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo-container">
+      <img src="img/logo.jpg" alt="Logo">
+      <div class="logo-text"><a href="index.html">Horizon HealthCare</a></div>
+    </div>
+    <ul>
+      <li><a href="Appointment.html">Appointment</a></li>
+      <li><a href="Doctors.html">Doctors</a></li>
+      <li><a href="Packages.html">Health Packages</a></li>
+      <li><a href="About.html">About Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- Banner (no text now) -->
+  <div class="about-banner"></div>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <h2>Welcome to Horizon HealthCare</h2>
+    <p>
+      At Horizon HealthCare, we are committed to delivering world-class healthcare with compassion, innovation, and integrity. 
+      Our hospital combines cutting-edge technology with a team of highly skilled doctors and healthcare professionals to 
+      ensure the best possible care for our patients.
+    </p>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="mv-section">
+    <div class="mv-card">
+      <h3>Our Mission</h3>
+      <p>
+        To provide affordable and accessible healthcare while upholding the highest standards of quality and patient safety.
+      </p>
+    </div>
+    <div class="mv-card">
+      <h3>Our Vision</h3>
+      <p>
+        To become a trusted leader in healthcare, empowering communities to live healthier and happier lives.
+      </p>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="features">
+    <h2>Why Choose Horizon HealthCare?</h2>
+    <div class="feature-grid">
+      <div class="feature">
+        <h3>✔ Experienced Doctors</h3>
+        <p>Our team consists of top specialists across multiple fields of medicine.</p>
+      </div>
+      <div class="feature">
+        <h3>✔ Advanced Facilities</h3>
+        <p>We use modern medical technology to provide accurate diagnoses and treatments.</p>
+      </div>
+      <div class="feature">
+        <h3>✔ Patient-Centered Care</h3>
+        <p>We believe in treating patients with empathy, dignity, and respect.</p>
+      </div>
+      <div class="feature">
+        <h3>✔ 24/7 Support</h3>
+        <p>Emergency care and support available anytime, anywhere.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+<footer>
+  <div class="footer-container">
+    <!-- Logo + Tagline -->
+    
+
+    <!-- Quick Links -->
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Appointment.html">Appointment</a></li>
+        <li><a href="Doctors.html">Doctors</a></li>
+        <li><a href="Packages.html">Health Packages</a></li>
+        <li><a href="About.html">About Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="footer-contact">
+      <h4>Contact Us</h4>
+      <p>📍 123 Health Street, New City</p>
+      <p>📞 +1 (555) 123-4567</p>
+      <p>✉ info@horizonhealth.com</p>
+    </div>
+
+    <div class="footer-map">
+      <h4>Find Us</h4>
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.0191826190563!2d-122.41941568468156!3d37.77492977975996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064dfc17cb1%3A0x8b0c0e4a4a3a9f4f!2sGeneral%20Hospital!5e0!3m2!1sen!2sus!4v1704567890123"
+        width="100%" 
+        height="200" 
+        style="border:0; border-radius:8px;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+    <!-- Social Media -->
+    <div class="footer-social">
+      <h4>Follow Us</h4>
+      <div class="social-icons">
+        <a href="#"><img src="img/facebook.png" alt="Facebook"></a>
+        <a href="#"><img src="img/twitter.png" alt="Twitter"></a>
+        <a href="#"><img src="img/instagram.png" alt="Instagram"></a>
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Horizon HealthCare. All Rights Reserved.</p>
+  </div>
+  
+</footer>
+
+</body>
+</html>
